@@ -226,7 +226,12 @@ jobs:
 
       # Sync the GitHub runner clock with the Windows time server (workaround as suggested in https://github.com/actions/runner/issues/2996)
       - name: Sync clock
-        run: sudo sntp -sS time.windows.com
+        run: |
+          if ! command -v ntpdig >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y ntpsec-ntpdig
+          fi
+          sudo ntpdig -S time.windows.com
 
       # Build signed IPA file
       - name: Fastlane Build & Archive

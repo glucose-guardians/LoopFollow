@@ -26,6 +26,10 @@ jobs:
         with:
           ruby-version: '3.3'
           bundler-cache: true
+
+      # Install project dependencies
+      - name: Install Project Dependencies
+        run: bundle install
         
       # Patch Fastlane Match to not print tables
       - name: Patch Match Tables
@@ -52,7 +56,7 @@ jobs:
         
       # Create or update identifiers for app
       - name: Fastlane Provision
-        run: fastlane identifiers
+        run: bundle exec fastlane identifiers
         env:
           TEAMID: ${{ secrets.TEAMID }}
           GH_PAT: ${{ secrets.GH_PAT }}
